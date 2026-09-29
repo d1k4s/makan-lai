@@ -1,2 +1,3 @@
 /.agents
-/assets
+/assetsnode_modules
+dist
