@@ -3,7 +3,7 @@ import { ScrollReveal } from './components/ScrollReveal';
 import { ElevatedScarcityDock } from './components/ElevatedScarcityDock';
 import { FAQ } from './components/FAQ';
 import { menus, riceboxes, faqs, WA_NUMBER } from './data/db';
-import { MessageCircle, Star } from 'lucide-react';
+import { MessageCircle, Star, ZoomIn, X, UtensilsCrossed, Truck, BookOpen, HelpCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 const HEADER_H = 98;
@@ -14,6 +14,7 @@ function App() {
 
   const [headerHidden, setHeaderHidden] = useState(false);
   const lastScrollY = useRef(0);
+  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -56,6 +57,13 @@ function App() {
             <div className="flex-1 hidden md:flex items-center justify-end font-badge uppercase text-[10px] tracking-widest2 font-bold text-primary-dark">
               <a href="#panduan" className="hover:text-emas transition-colors mr-8">Cara Saji</a>
               <a href="#faq" className="hover:text-emas transition-colors">FAQ</a>
+            </div>
+            {/* Mobile nav — icon only */}
+            <div className="flex-1 flex md:hidden items-center justify-end gap-5">
+              <a href="#katalog" aria-label="Katalog" className="text-primary-dark hover:text-emas transition-colors"><UtensilsCrossed size={18} /></a>
+              <a href="#logistik" aria-label="Logistik" className="text-primary-dark hover:text-emas transition-colors"><Truck size={18} /></a>
+              <a href="#panduan" aria-label="Cara Saji" className="text-primary-dark hover:text-emas transition-colors"><BookOpen size={18} /></a>
+              <a href="#faq" aria-label="FAQ" className="text-primary-dark hover:text-emas transition-colors"><HelpCircle size={18} /></a>
             </div>
           </div>
         </header>
@@ -223,7 +231,7 @@ function App() {
                     </div>
                   </div>
                   <a
-                    href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo MakanLai Rafla! Saya ingin memesan Paket Salero Minang (Trio Lengkap). Mohon info harga paket & ketersediaannya.')}`}
+                    href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo Makan Lai Rafla! Saya ingin memesan Paket Salero Minang (Trio Lengkap). Mohon info harga paket & ketersediaannya.')}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-between gap-4 bg-emas text-primary-dark px-6 py-3 md:px-8 md:py-4 font-badge font-bold text-xs md:text-sm uppercase tracking-widest2 hover:bg-canvas transition-colors group"
@@ -308,11 +316,20 @@ function App() {
                 <span className="absolute top-4 right-5 md:top-6 md:right-8 font-serif text-[5rem] md:text-[6rem] leading-none text-emas/[0.06] font-bold select-none pointer-events-none">01</span>
                 <div className="mb-4 md:mb-6 flex items-start gap-4 md:gap-5">
                   <div className="shrink-0">
-                    <img
-                      src="/assets/kemasan/Stiker Rendang Penyajian.jpeg"
-                      alt="Panduan wajan"
-                      className="w-14 h-14 md:w-16 md:h-16 object-cover border border-emas/20 group-hover:scale-105 transition-transform duration-700"
-                    />
+                    <button
+                      onClick={() => setLightboxSrc('/assets/kemasan/Stiker Rendang Penyajian.jpeg')}
+                      className="relative block group/img cursor-zoom-in"
+                      aria-label="Lihat gambar lebih besar"
+                    >
+                      <img
+                        src="/assets/kemasan/Stiker Rendang Penyajian.jpeg"
+                        alt="Panduan wajan"
+                        className="w-14 h-14 md:w-16 md:h-16 object-cover border border-emas/30 group-hover/img:border-emas group-hover/img:scale-105 transition-all duration-300"
+                      />
+                      <span className="absolute inset-0 flex items-end justify-end p-1 opacity-0 group-hover/img:opacity-100 transition-opacity">
+                        <ZoomIn size={12} className="text-emas drop-shadow" />
+                      </span>
+                    </button>
                   </div>
                   <div>
                     <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-1">Metode 01</p>
@@ -341,11 +358,20 @@ function App() {
                 <span className="absolute top-4 right-5 md:top-6 md:right-8 font-serif text-[5rem] md:text-[6rem] leading-none text-emas/[0.06] font-bold select-none pointer-events-none">02</span>
                 <div className="mb-4 md:mb-6 flex items-start gap-4 md:gap-5">
                   <div className="shrink-0">
-                    <img
-                      src="/assets/kemasan/Stiker Paru Ijo Penyajian.PNG"
-                      alt="Panduan microwave"
-                      className="w-14 h-14 md:w-16 md:h-16 object-cover border border-emas/20 group-hover:scale-105 transition-transform duration-700"
-                    />
+                    <button
+                      onClick={() => setLightboxSrc('/assets/kemasan/Stiker Paru Ijo Penyajian.PNG')}
+                      className="relative block group/img cursor-zoom-in"
+                      aria-label="Lihat gambar lebih besar"
+                    >
+                      <img
+                        src="/assets/kemasan/Stiker Paru Ijo Penyajian.PNG"
+                        alt="Panduan microwave"
+                        className="w-14 h-14 md:w-16 md:h-16 object-cover border border-emas/30 group-hover/img:border-emas group-hover/img:scale-105 transition-all duration-300"
+                      />
+                      <span className="absolute inset-0 flex items-end justify-end p-1 opacity-0 group-hover/img:opacity-100 transition-opacity">
+                        <ZoomIn size={12} className="text-emas drop-shadow" />
+                      </span>
+                    </button>
                   </div>
                   <div>
                     <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-1">Metode 02</p>
@@ -410,19 +436,27 @@ function App() {
         </div>
       </section>
 
-      {/* 8. Footer CTA */}
-      <section className="w-full bg-primary-dark text-canvas py-10 md:py-16 border-b border-emas/30 text-center">
+      {/* 8. Footer CTA — bg-canvas, kontras dengan footer gelap */}
+      <section className="w-full bg-canvas text-primary-dark py-10 md:py-16 border-b border-primary/20 text-center">
         <div className="max-w-4xl mx-auto px-6">
           <ScrollReveal>
-            <h2 className="font-serif text-4xl md:text-7xl font-bold mb-4 md:mb-6 leading-tight tracking-tighter">Jangan Sampai<br/>Kehabisan.</h2>
-            <p className="text-base md:text-xl text-canvas/70 font-light mb-6 md:mb-10 max-w-2xl mx-auto text-justify">
-              Slot PO batch ini semakin menipis. Amankan porsi Anda sekarang sebelum dapur kami tutup buku.
+            <div className="font-badge uppercase text-xs tracking-widest2 text-emas font-bold mb-4 flex items-center justify-center gap-4">
+              <span className="w-12 h-px bg-emas"></span> Dari Dapur Kami
+            </div>
+            <h2 className="font-serif text-4xl md:text-6xl font-bold mb-2 leading-tight tracking-tighter text-primary-dark">
+              Dari Dapur Kami,
+            </h2>
+            <h2 className="font-serif text-3xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight tracking-tighter text-emas">
+              Langsung ke Meja Makan Anda.
+            </h2>
+            <p className="text-base md:text-lg text-text-main/65 font-light mb-6 md:mb-10 max-w-xl mx-auto font-serif italic leading-relaxed">
+              Setiap porsi dibuat dengan tangan, bukan mesin. Bumbu diulek, daging dimasak perlahan hingga tanak. Satu langkah tersisa pesan sekarang, dan rasa Minang tiba di pintu Anda.
             </p>
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 md:gap-4 bg-emas text-primary-dark px-6 py-4 md:px-10 md:py-5 font-badge font-bold text-sm uppercase tracking-widest2 hover:bg-canvas transition-colors shadow-2xl"
+              className="inline-flex items-center gap-3 md:gap-4 bg-primary-dark text-emas px-6 py-4 md:px-10 md:py-5 font-badge font-bold text-sm uppercase tracking-widest2 hover:bg-emas hover:text-primary-dark transition-colors shadow-2xl"
             >
               <span>Pesan Sekarang via WhatsApp</span>
               <MessageCircle size={18} />
@@ -432,19 +466,33 @@ function App() {
       </section>
 
       {/* 9. Footer detail */}
-      <footer className="w-full bg-primary-dark border-t border-emas/10 overflow-hidden">
+      <footer className="w-full bg-primary-dark overflow-hidden">
+        {/* Separator dekoratif — tegas bedakan CTA section dari footer credit */}
+        <div className="flex items-center gap-0">
+          <div className="h-[3px] flex-1 bg-emas" />
+          <div className="h-[3px] w-8 bg-primary-dark" />
+          <div className="flex items-center justify-center w-10 h-[3px] relative">
+            <span className="absolute bg-primary-dark px-2 text-emas text-[10px] font-badge tracking-widest">✦</span>
+          </div>
+          <div className="h-[3px] w-8 bg-primary-dark" />
+          <div className="h-[3px] flex-1 bg-emas" />
+        </div>
         <div className="max-w-7xl mx-auto px-6 py-10 md:py-14">
           <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-8 md:gap-12 mb-10 md:mb-12">
 
             {/* Kolom 1 — Brand */}
             <div>
-              <img
-                src="/assets/Logo Makan Lai.jpg"
-                alt="MakanLai Rafla"
-                className="h-12 md:h-14 w-auto mb-4 mix-blend-multiply brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
-              />
-              <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-1">MakanLai</p>
-              <p className="font-badge uppercase text-[9px] tracking-widest text-canvas/40 mb-4">Rafla · Minang Authentic</p>
+              <div className="flex items-center gap-4 mb-4">
+                <img
+                  src="/assets/Logo Makan Lai.jpg"
+                  alt="Makan Lai Rafla"
+                  className="h-10 md:h-12 w-auto shrink-0 opacity-90 hover:opacity-100 transition-opacity"
+                />
+                <div>
+                  <p className="font-badge uppercase text-[11px] tracking-widest2 text-canvas font-bold leading-tight">MakanLai</p>
+                  <p className="font-badge uppercase text-[9px] tracking-widest text-canvas/40 leading-tight">Rafla · Minang Authentic</p>
+                </div>
+              </div>
               <p className="text-canvas/55 text-sm font-light leading-relaxed mb-5 text-justify max-w-xs">
                 Pelopor masakan Padang fresh-batch pre-order. Melestarikan resep kuno Minangkabau dalam kemasan frozen praktis siap saji untuk keluarga Indonesia.
               </p>
@@ -529,15 +577,44 @@ function App() {
 
           {/* Bottom bar */}
           <div className="border-t border-emas/10 pt-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
-            <p className="text-canvas/30 text-xs font-badge tracking-widest uppercase">
-              &copy; {new Date().getFullYear()} MakanLai Rafla. All rights reserved.
-            </p>
+            <div className="flex items-center gap-3">
+              <img
+                src="/assets/Logo Makan Lai.jpg"
+                alt="MakanLai Rafla"
+                className="h-6 w-auto mix-blend-luminosity opacity-60 hover:opacity-90 transition-opacity"
+              />
+              <p className="text-canvas/30 text-xs font-badge tracking-widest uppercase">
+                &copy; {new Date().getFullYear()} MakanLai Rafla. All rights reserved.
+              </p>
+            </div>
             <p className="text-canvas/20 text-[10px] font-badge tracking-widest uppercase">
               Autentik Minangkabau · F&amp;B Pre-Order · Frozen Food
             </p>
           </div>
         </div>
       </footer>
+
+      {/* Lightbox overlay */}
+      {lightboxSrc && (
+        <div
+          className="fixed inset-0 z-[200] bg-black/85 flex items-center justify-center p-4 md:p-8"
+          onClick={() => setLightboxSrc(null)}
+        >
+          <button
+            className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors p-2"
+            onClick={() => setLightboxSrc(null)}
+            aria-label="Tutup"
+          >
+            <X size={28} />
+          </button>
+          <img
+            src={lightboxSrc}
+            alt="Gambar panduan penyajian"
+            className="max-h-[88vh] max-w-[92vw] object-contain shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
 
       {/* Mobile Dock */}
       <ElevatedScarcityDock totalStock={totalStock} />
