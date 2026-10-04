@@ -73,7 +73,7 @@ export const riceboxes: Menu[] = [
 export const faqs = [
   {
     question: "Berapa lama makanan tahan di perjalanan?",
-    answer: "Produk divakum kedap udara dan dibekukan. Dengan dukungan pengiriman cold chain (box styrofoam & ice gel pack), aman hingga 2-3 hari perjalanan."
+    answer: "Produk divakum kedap udara dan dibekukan. Dengan dukungan pengiriman cold chain, aman hingga 2-3 hari perjalanan."
   },
   {
     question: "Apakah menggunakan pengawet buatan?",
@@ -85,7 +85,7 @@ export const faqs = [
   },
   {
     question: "Daerah mana saja yang bisa dikirim?",
-    answer: "Seluruh kota besar di Indonesia yang terjangkau oleh layanan pengiriman Cold Chain (Next Day Service)."
+    answer: "Seluruh kota besar di Indonesia yang terjangkau oleh layanan pengiriman Cold Chain."
   }
 ];
 

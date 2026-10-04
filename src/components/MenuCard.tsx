@@ -41,7 +41,7 @@ export const MenuCard: React.FC<{ menu: Menu }> = ({ menu }) => {
       onMouseLeave={handleMouseLeave}
       className="flex flex-col h-full relative group border border-emas/20 bg-canvas overflow-hidden"
     >
-      <div className="relative aspect-square overflow-hidden bg-primary-dark">
+      <div className="relative aspect-[4/3] overflow-hidden bg-primary-dark">
         <img 
           src={menu.imageUrl} 
           alt={menu.name} 
@@ -58,25 +58,25 @@ export const MenuCard: React.FC<{ menu: Menu }> = ({ menu }) => {
       </div>
       
       {/* Content Block */}
-      <div className="p-6 flex flex-col flex-grow bg-canvas relative z-10">
-        <h3 className="font-serif text-3xl font-bold text-primary-dark leading-[1.1] mb-3 tracking-tight">{menu.name}</h3>
-        <p className="text-text-main/70 text-sm leading-relaxed flex-grow font-light">{menu.description}</p>
-        
-        <div className="mt-8 border-t border-primary/10 pt-6">
+      <div className="p-4 flex flex-col flex-grow bg-canvas relative z-10">
+        <h3 className="font-serif text-2xl font-bold text-primary-dark leading-[1.1] mb-1 tracking-tight">{menu.name}</h3>
+        <p className="text-text-main/70 text-sm leading-relaxed flex-grow font-light text-justify">{menu.description}</p>
+
+        <div className="mt-4 border-t border-primary/10 pt-4">
           <PortionSelector variants={menu.variants} selectedIdx={selectedIdx} onChange={setSelectedIdx} />
         </div>
-        
-        <div className="mt-4 flex items-end justify-between mb-6">
-          <span className="font-sans font-bold text-2xl tracking-tighter text-text-main">{formatPrice(selectedVariant.price)}</span>
+
+        <div className="mt-3 flex items-end justify-between mb-3">
+          <span className="font-sans font-bold text-xl tracking-tighter text-text-main">{formatPrice(selectedVariant.price)}</span>
         </div>
 
-        <a 
+        <a
           href={isSoldOut ? '#' : waUrl}
           target={isSoldOut ? '_self' : '_blank'}
           rel="noopener noreferrer"
-          className={`w-full flex items-center justify-between px-6 py-4 font-badge font-bold text-[10px] uppercase tracking-widest2 transition-all ${
-            isSoldOut 
-              ? 'bg-canvas text-text-muted cursor-not-allowed border-t border-primary/10' 
+          className={`w-full flex items-center justify-between px-5 py-3 font-badge font-bold text-[10px] uppercase tracking-widest2 transition-all ${
+            isSoldOut
+              ? 'bg-canvas text-text-muted cursor-not-allowed border-t border-primary/10'
               : 'bg-primary-dark text-emas hover:bg-emas hover:text-primary-dark'
           }`}
           onClick={(e) => {

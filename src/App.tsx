@@ -4,81 +4,102 @@ import { ElevatedScarcityDock } from './components/ElevatedScarcityDock';
 import { FAQ } from './components/FAQ';
 import { menus, riceboxes, faqs, WA_NUMBER } from './data/db';
 import { MessageCircle, Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+
+const HEADER_H = 98;
 
 function App() {
   const totalStock = menus.reduce((acc, curr) => acc + curr.stockLeft, 0) + riceboxes.reduce((acc, curr) => acc + curr.stockLeft, 0);
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo MakanLai Rafla! Saya ingin ikut PO Batch berjalan. Mohon info menu & sisa slotnya ya.")}`;
 
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const current = window.scrollY;
+      if (current <= 10) {
+        setHeaderHidden(false);
+      } else if (current > lastScrollY.current + 8) {
+        setHeaderHidden(true);
+      } else if (current < lastScrollY.current - 8) {
+        setHeaderHidden(false);
+      }
+      lastScrollY.current = current;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
     <div className="min-h-screen bg-canvas font-sans pb-28 md:pb-0 text-text-main selection:bg-emas selection:text-primary-dark">
-      
-      {/* 1. Header: Announcement Bar & Site Header */}
-      <div className="w-full bg-primary-dark text-canvas border-b border-emas py-2 text-center">
-        <span className="font-badge uppercase text-[10px] tracking-widest2 font-bold animate-pulse">
-          ✦ Pengiriman Cold Chain ke Seluruh Indonesia ✦
-        </span>
+
+      {/* 1. Announcement Bar + Header */}
+      <div
+        className="fixed top-0 left-0 right-0 z-50 transition-transform duration-300 will-change-transform"
+        style={{ transform: headerHidden ? `translateY(-${HEADER_H}px)` : 'translateY(0)' }}
+      >
+        <div className="w-full bg-primary-dark text-canvas border-b border-emas py-2 text-center">
+          <span className="font-badge uppercase text-[10px] tracking-widest2 font-bold animate-pulse">
+            ✦ Pengiriman Cold Chain ke Seluruh Indonesia ✦
+          </span>
+        </div>
+        <header className="bg-canvas border-b border-primary/20">
+          <div className="w-full max-w-7xl mx-auto px-6 flex justify-between items-center h-16">
+            <div className="flex-1 hidden md:flex items-center gap-8 font-badge uppercase text-[10px] tracking-widest2 font-bold text-primary-dark">
+              <a href="#katalog" className="hover:text-emas transition-colors">Katalog</a>
+              <a href="#logistik" className="hover:text-emas transition-colors">Logistik</a>
+            </div>
+            <div className="flex-1 flex justify-center">
+              <img src="/assets/Logo Makan Lai.jpg" alt="MakanLai Rafla" className="h-10 w-auto mix-blend-multiply" />
+            </div>
+            <div className="flex-1 hidden md:flex items-center justify-end font-badge uppercase text-[10px] tracking-widest2 font-bold text-primary-dark">
+              <a href="#panduan" className="hover:text-emas transition-colors mr-8">Cara Saji</a>
+              <a href="#faq" className="hover:text-emas transition-colors">FAQ</a>
+            </div>
+          </div>
+        </header>
       </div>
 
-      <header className="bg-canvas border-b border-primary/20 sticky top-0 z-50">
-        <div className="w-full max-w-7xl mx-auto px-6 flex justify-between items-center h-20">
-          <div className="flex-1 hidden md:flex items-center gap-8 font-badge uppercase text-[10px] tracking-widest2 font-bold text-primary-dark">
-            <a href="#cerita" className="hover:text-emas transition-colors">Filosofi</a>
-            <a href="#katalog" className="hover:text-emas transition-colors">Katalog</a>
-          </div>
-          
-          <div className="flex-1 flex justify-center">
-            <img src="/assets/Logo Makan Lai.jpg" alt="MakanLai Rafla" className="h-12 w-auto mix-blend-multiply" />
-          </div>
+      <div style={{ height: HEADER_H }} />
 
-          <div className="flex-1 hidden md:flex items-center justify-end font-badge uppercase text-[10px] tracking-widest2 font-bold text-primary-dark">
-            <a href="#logistik" className="hover:text-emas transition-colors mr-8">Logistik</a>
-            <a href="#faq" className="hover:text-emas transition-colors">FAQ</a>
-          </div>
-        </div>
-      </header>
-
-      {/* 2. Hero Section: Pengantar Utama (No red overlay) */}
-      <section className="relative w-full min-h-[85vh] bg-canvas overflow-hidden flex flex-col justify-center border-b border-primary/20">
-        {/* Giant Watermark Logo */}
+      {/* 2. Hero */}
+      <section className="relative w-full min-h-[70vh] bg-canvas overflow-hidden flex flex-col justify-center border-b border-primary/20">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] opacity-5 mix-blend-multiply pointer-events-none">
           <img src="/assets/Logo Makan Lai.jpg" alt="" className="w-full h-auto object-cover blur-sm" />
         </div>
 
-        <div className="w-full max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-8 relative z-10 items-center">
-          
-          <div className="md:col-span-7 pt-12 md:pt-0">
+        <div className="w-full max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-8 relative z-10 items-center py-6 md:py-0">
+          <div className="md:col-span-7 pt-4 md:pt-0">
             <ScrollReveal>
-              <div className="font-badge uppercase text-xs tracking-widest2 text-emas font-bold mb-6 flex items-center gap-4">
+              <div className="font-badge uppercase text-xs tracking-widest2 text-emas font-bold mb-3 md:mb-4 flex items-center gap-4">
                 <span className="w-12 h-px bg-emas"></span> Batch Berjalan
               </div>
-              <h1 className="font-serif text-6xl md:text-[6.5rem] lg:text-[7.5rem] font-bold leading-[0.9] text-primary-dark tracking-tighter mix-blend-multiply">
+              <h1 className="font-serif text-5xl md:text-[6.5rem] lg:text-[7.5rem] font-bold leading-[0.9] text-primary-dark tracking-tighter mix-blend-multiply">
                 RASO <br /> MINANG.
               </h1>
-              <p className="font-serif text-2xl md:text-3xl text-primary mt-6 italic font-light tracking-wide">
+              <p className="font-serif text-xl md:text-3xl text-primary mt-3 md:mt-4 italic font-light tracking-wide">
                 Sampai ka rumah.
               </p>
-              
-              <div className="mt-12 max-w-md">
-                <p className="text-base text-text-main/80 leading-relaxed font-light border-l border-primary/20 pl-6">
-                  Dendeng Batokok & Rendang Mintuo. Dimasak segar per siklus PO, dikirim beku ke seluruh Indonesia.
+              <div className="mt-4 md:mt-8 max-w-md">
+                <p className="text-base text-text-main/80 leading-relaxed font-light border-l border-primary/20 pl-6 text-justify">
+                  Dendeng Batokok, Rendang Mintuo, dan Paru Lado Ijo autentik Padang. Dimasak segar per siklus batch, dikemas vakum kedap udara, lalu dikirim beku via ekspedisi khusus langsung ke depan pintu Anda.
                 </p>
               </div>
             </ScrollReveal>
           </div>
 
-          <div className="md:col-span-5 relative mt-12 md:mt-0">
+          <div className="md:col-span-5 relative mt-4 md:mt-0">
             <ScrollReveal delay={0.2}>
               <div className="relative w-full aspect-[4/5] overflow-hidden bg-canvas border border-primary/10 p-2 shadow-2xl">
-                {/* Natural Color Image */}
                 <img src="/assets/katalog/Rendang Black.JPG" alt="Rendang" className="w-full h-full object-cover transition-all duration-700 hover:scale-105" />
-                
-                <div className="absolute bottom-2 left-2 right-2 bg-canvas/95 backdrop-blur-md p-6 border-t border-emas/30">
-                  <div className="flex justify-between items-end mb-4">
+                <div className="absolute bottom-2 left-2 right-2 bg-canvas/95 backdrop-blur-md p-3 md:p-4 border-t border-emas/30">
+                  <div className="flex justify-between items-end mb-2">
                     <div>
                       <p className="font-badge uppercase text-[10px] tracking-widest text-primary mb-1">Status Dapur</p>
-                      <p className="font-serif text-2xl text-primary-dark">Kuota Terbatas</p>
+                      <p className="font-serif text-lg md:text-xl text-primary-dark">Kuota Terbatas</p>
                     </div>
-                    <p className="font-sans font-bold text-3xl text-emas">{totalStock}<span className="text-sm font-light text-primary-dark/70">pax</span></p>
+                    <p className="font-sans font-bold text-2xl md:text-3xl text-emas">{totalStock}<span className="text-sm font-light text-primary-dark/70">pax</span></p>
                   </div>
                   <div className="w-full bg-primary/10 h-1 mt-2">
                     <div className="bg-emas h-full" style={{ width: `${(totalStock / 100) * 100}%` }}></div>
@@ -88,186 +109,441 @@ function App() {
             </ScrollReveal>
           </div>
         </div>
-      </section>
 
-      {/* 3. Value Props (Apo Itu MakanLai) */}
-      <section id="cerita" className="w-full bg-canvas border-b border-primary/20">
-        <div className="grid md:grid-cols-2 max-w-7xl mx-auto">
-          <div className="p-12 md:p-24 border-b md:border-b-0 md:border-r border-primary/20 flex flex-col justify-center">
-            <ScrollReveal>
-              <h2 className="font-serif text-5xl md:text-6xl font-bold text-primary-dark mb-8 leading-[1.1] tracking-tight">Bukan<br/>Makanan<br/>Beku Biasa.</h2>
-              <p className="text-lg text-text-main/80 leading-relaxed font-light">
-                Kami tidak memproduksi masal atau menimbun stok. Setiap porsi menuntut waktu, dedikasi, dan bumbu pusaka yang dimasak hingga tanak. Begitu matang, langsung masuk proses *blast freeze* untuk mengunci kesegaran alami.
-              </p>
-            </ScrollReveal>
-          </div>
-          <div className="grid grid-cols-2 grid-rows-2">
+        {/* Value Props Strip */}
+        <div className="w-full border-t border-primary/20 mt-4 md:mt-0">
+          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4">
             {[
-              { num: '01', title: 'Warisan', desc: 'Resep asli turun-temurun.' },
+              { num: '01', title: 'Warisan', desc: 'Resep asli turun temurun.' },
               { num: '02', title: 'Segar', desc: 'Dimasak sesuai kuota.' },
               { num: '03', title: 'Aman', desc: 'Sistem pengiriman beku.' },
               { num: '04', title: 'Murni', desc: 'Tanpa pengawet buatan.' }
             ].map((item, i) => (
-              <ScrollReveal key={i} delay={i * 0.1} className={`p-8 md:p-12 border-primary/20 flex flex-col justify-between ${i === 0 || i === 2 ? 'border-r' : ''} ${i === 0 || i === 1 ? 'border-b' : ''}`}>
-                <span className="font-serif text-3xl text-emas/40 font-bold">{item.num}</span>
-                <div>
-                  <h3 className="font-serif text-2xl text-primary-dark mb-2">{item.title}</h3>
-                  <p className="text-sm font-badge tracking-widest text-text-muted uppercase">{item.desc}</p>
-                </div>
+              <ScrollReveal key={i} delay={i * 0.08} className={`px-4 py-5 md:px-6 md:py-8 border-primary/20 flex flex-col gap-1 md:gap-2 ${i < 3 ? 'border-r' : ''} ${i < 2 ? 'border-b md:border-b-0' : ''}`}>
+                <span className="font-serif text-xl md:text-2xl text-emas/30 font-bold">{item.num}</span>
+                <h3 className="font-serif text-lg md:text-xl text-primary-dark">{item.title}</h3>
+                <p className="text-xs font-badge tracking-widest text-text-muted uppercase">{item.desc}</p>
               </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Katalog: Menu Catalog & Ricebox Section */}
-      <section id="katalog" className="w-full bg-primary-dark pt-24 pb-24 border-b border-emas/20">
-        <div className="max-w-7xl mx-auto px-6 mb-16 md:flex justify-between items-end border-b border-emas/20 pb-8">
+      {/* 3. Katalog */}
+      <section id="katalog" className="w-full bg-primary-dark pt-8 pb-8 md:pt-14 md:pb-14 border-b border-emas/20">
+        <div className="max-w-7xl mx-auto px-6 mb-6 md:mb-10 md:flex justify-between items-end border-b border-emas/20 pb-5 md:pb-8">
           <ScrollReveal>
-            <h2 className="font-serif text-5xl md:text-7xl font-bold text-canvas tracking-tighter">Menu<br/><span className="text-emas">Batch Ini.</span></h2>
+            <h2 className="font-serif text-4xl md:text-7xl font-bold text-canvas tracking-tighter">Menu<br/><span className="text-emas">Batch Ini.</span></h2>
           </ScrollReveal>
           <ScrollReveal delay={0.1}>
-            <p className="text-canvas/60 max-w-xs text-sm font-light leading-relaxed mt-6 md:mt-0">
+            <p className="text-canvas/60 max-w-xs text-sm font-light leading-relaxed mt-3 md:mt-0 text-justify">
               Pilih gramasi sesuai kebutuhan Anda. Stok otomatis terpotong saat pesanan terkonfirmasi.
             </p>
           </ScrollReveal>
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 mb-24">
-          {menus.map((menu, idx) => (
-            <ScrollReveal key={menu.id} delay={idx * 0.1}>
-              <MenuCard menu={menu} />
-            </ScrollReveal>
-          ))}
-        </div>
-
-        {/* Ricebox Section */}
-        <div className="max-w-7xl mx-auto px-6">
-          <ScrollReveal>
-            <div className="font-badge uppercase text-xs tracking-widest2 text-emas font-bold mb-8 flex items-center gap-4">
-              <span className="w-12 h-px bg-emas"></span> Praktis & Mengenyangkan
-            </div>
-            <h3 className="font-serif text-4xl md:text-5xl font-bold text-canvas mb-12">Seri Ricebox.</h3>
-          </ScrollReveal>
-
-          <div className="grid md:grid-cols-2 gap-6 lg:gap-12">
-            {riceboxes.map((rb, idx) => (
-              <ScrollReveal key={rb.id} delay={idx * 0.1}>
-                <MenuCard menu={rb} />
-              </ScrollReveal>
+        {/* Menu utama */}
+        <div className="max-w-7xl mx-auto md:px-6 mb-8 md:mb-14">
+          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-x-visible snap-x md:snap-none gap-x-4 md:gap-x-6 gap-y-10 px-6 md:px-0 pb-4 md:pb-0 scrollbar-none">
+            {menus.map((menu, idx) => (
+              <div key={menu.id} className="snap-center shrink-0 w-[78vw] sm:w-[55vw] md:w-auto md:shrink">
+                <ScrollReveal delay={idx * 0.1}>
+                  <MenuCard menu={menu} />
+                </ScrollReveal>
+              </div>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* 5. Logistik: Packaging & Cold Chain Trust (Natural colors) */}
-      <section id="logistik" className="w-full bg-canvas border-b border-primary/20">
-        <div className="grid md:grid-cols-2 max-w-7xl mx-auto">
-          <div className="relative aspect-square md:aspect-auto md:h-full border-b md:border-b-0 md:border-r border-primary/20 overflow-hidden p-8">
-            <div className="w-full h-full bg-canvas border border-primary/10 shadow-xl overflow-hidden p-2">
-               <img src="/assets/kemasan/Stiker Rendang.jpeg" alt="Kemasan Vacuum" className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
+        {/* Ricebox */}
+        <div className="max-w-7xl mx-auto px-6">
+          <ScrollReveal>
+            <div className="font-badge uppercase text-xs tracking-widest2 text-emas font-bold mb-4 md:mb-6 flex items-center gap-4">
+              <span className="w-12 h-px bg-emas"></span> Praktis & Mengenyangkan
+            </div>
+            <h3 className="font-serif text-3xl md:text-5xl font-bold text-canvas mb-6 md:mb-10">Seri Ricebox.</h3>
+          </ScrollReveal>
+          <div className="md:px-0">
+            <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-x-visible snap-x md:snap-none gap-x-4 md:gap-x-6 gap-y-10 pb-4 md:pb-0 scrollbar-none md:gap-12">
+              {riceboxes.map((rb, idx) => (
+                <div key={rb.id} className="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-auto md:shrink">
+                  <ScrollReveal delay={idx * 0.1}>
+                    <MenuCard menu={rb} />
+                  </ScrollReveal>
+                </div>
+              ))}
             </div>
           </div>
-          <div className="p-12 md:p-24 flex flex-col justify-center">
+        </div>
+
+        {/* Promo: Paket Salero Minang */}
+        <div className="max-w-7xl mx-auto px-6 mt-8 md:mt-14">
+          <ScrollReveal>
+            <div className="relative border border-emas/40 bg-canvas/5 overflow-hidden">
+              <span className="absolute -bottom-4 -right-4 font-serif text-[6rem] md:text-[12rem] leading-none text-emas/[0.04] font-bold select-none pointer-events-none uppercase tracking-tighter">Trio</span>
+              <div className="grid md:grid-cols-2 gap-0">
+                {/* Kemasan visual */}
+                <div className="relative p-5 md:p-12 border-b md:border-b-0 md:border-r border-emas/20 flex items-center justify-center min-h-[200px] md:min-h-[240px]">
+                  <div className="flex gap-3 md:gap-4 items-end">
+                    <div className="flex flex-col gap-1 md:gap-2">
+                      <img src="/assets/kemasan/Stiker Dendeng.PNG" alt="Dendeng Batokok" className="w-20 h-20 md:w-24 md:h-24 object-cover border border-emas/20 shadow-lg" />
+                      <p className="font-badge uppercase text-[9px] tracking-widest text-emas/60 text-center">Dendeng</p>
+                    </div>
+                    <div className="flex flex-col gap-1 md:gap-2 -translate-y-3 md:-translate-y-4">
+                      <img src="/assets/kemasan/Stiker Rendang.jpeg" alt="Rendang Mintuo" className="w-24 h-24 md:w-28 md:h-28 object-cover border-2 border-emas/40 shadow-2xl" />
+                      <p className="font-badge uppercase text-[9px] tracking-widest text-emas/60 text-center">Rendang</p>
+                    </div>
+                    <div className="flex flex-col gap-1 md:gap-2">
+                      <img src="/assets/kemasan/Stiker Paru Ijo.PNG" alt="Paru Lado Ijo" className="w-20 h-20 md:w-24 md:h-24 object-cover border border-emas/20 shadow-lg" />
+                      <p className="font-badge uppercase text-[9px] tracking-widest text-emas/60 text-center">Paru</p>
+                    </div>
+                  </div>
+                  <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-emas text-primary-dark px-2 py-1 md:px-3">
+                    <p className="font-badge uppercase text-[9px] tracking-widest font-bold">Paket Hemat</p>
+                  </div>
+                </div>
+
+                {/* Copy + CTA */}
+                <div className="p-6 md:p-12 flex flex-col justify-between">
+                  <div>
+                    <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-2 md:mb-3">Paket Salero Minang</p>
+                    <h3 className="font-serif text-2xl md:text-4xl font-bold text-canvas leading-tight tracking-tight mb-3 md:mb-5">
+                      Trio Lengkap.<br />Satu Paket Hemat.
+                    </h3>
+                    <p className="text-canvas/60 text-sm font-light leading-relaxed mb-4 md:mb-6 border-l border-emas/30 pl-4 text-justify">
+                      Dapatkan <span className="text-canvas">1× Dendeng Batokok</span>, <span className="text-canvas">1× Rendang Mintuo</span>, dan <span className="text-canvas">1× Paru Lado Ijo</span> dalam satu paket hemat dilengkapi potongan harga khusus dan subsidi ongkir pengiriman dingin.
+                    </p>
+                    <div className="flex gap-4 md:gap-6 mb-5 md:mb-8">
+                      {['Potongan Harga', 'Subsidi Ongkir', 'Vakum Kedap'].map((f) => (
+                        <div key={f} className="flex flex-col items-center gap-1 md:gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emas"></span>
+                          <p className="font-badge uppercase text-[9px] tracking-widest text-emas/60 text-center">{f}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <a
+                    href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo MakanLai Rafla! Saya ingin memesan Paket Salero Minang (Trio Lengkap). Mohon info harga paket & ketersediaannya.')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-between gap-4 bg-emas text-primary-dark px-6 py-3 md:px-8 md:py-4 font-badge font-bold text-xs md:text-sm uppercase tracking-widest2 hover:bg-canvas transition-colors group"
+                  >
+                    <span>Pesan Paket Trio via WhatsApp</span>
+                    <span className="group-hover:translate-x-1 transition-transform">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 4. Logistik */}
+      <section id="logistik" className="w-full bg-canvas border-b border-primary/20 py-8 md:py-16">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-6 md:gap-12 items-center">
+          <div className="md:col-span-5">
             <ScrollReveal>
-              <span className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-6 block">Infrastruktur Dingin</span>
-              <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary-dark mb-8 leading-tight tracking-tight">Menolak Basi di Jalan.</h2>
-              <p className="text-text-main/80 text-lg leading-relaxed mb-8 font-light">
-                Daging divakum kedap udara, dibungkus ekstra styrofoam tertutup rapat, dan dibekali ice gel pack beku. Didukung oleh sistem pengiriman *cold chain* terpercaya yang menjaga suhu tetap dingin hingga sampai ke pintu rumah Anda.
+              <span className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-3 md:mb-4 block">Infrastruktur Dingin</span>
+              <h2 className="font-serif text-3xl md:text-5xl font-bold text-primary-dark mb-4 md:mb-6 leading-tight tracking-tight">
+                Menolak Basi<br />di Jalan.
+              </h2>
+              <p className="text-text-main/75 text-base leading-relaxed font-light text-justify">
+                Setiap kemasan divakum kedap udara, dikirim via ekspedisi cold chain terpercaya yang menjaga suhu tetap dingin hingga tiba di pintu Anda.
               </p>
-              <div className="flex gap-4">
-                 <img src="/assets/kemasan/Thinwall.JPG" className="w-24 h-24 object-cover border border-primary/20" alt="Kemasan" />
-                 <img src="/assets/kemasan/Stiker Dendeng.PNG" className="w-24 h-24 object-cover border border-primary/20" alt="Kemasan" />
+            </ScrollReveal>
+          </div>
+
+          <div className="md:col-span-7">
+            <ScrollReveal delay={0.15}>
+              <div className="grid grid-cols-2 gap-0 border border-primary/10">
+                <div className="p-4 md:p-6 border-b border-r border-primary/10">
+                  <span className="font-serif text-2xl md:text-3xl text-emas/25 font-bold block mb-2 md:mb-3">01</span>
+                  <p className="font-badge uppercase text-[9px] tracking-widest text-emas font-bold mb-1">Vakum Kedap Udara</p>
+                  <p className="text-text-main/60 text-xs leading-relaxed font-light">Blok oksidasi. Cita rasa dan tekstur terkunci sempurna.</p>
+                </div>
+                <div className="p-4 md:p-6 border-b border-primary/10">
+                  <span className="font-serif text-2xl md:text-3xl text-emas/25 font-bold block mb-2 md:mb-3">02</span>
+                  <p className="font-badge uppercase text-[9px] tracking-widest text-emas font-bold mb-1">Ice Gel Pack Beku</p>
+                  <p className="text-text-main/60 text-xs leading-relaxed font-light">Suhu terjaga selama transit tanpa perlu dry ice.</p>
+                </div>
+                <div className="p-4 md:p-6 border-r border-primary/10">
+                  <span className="font-serif text-2xl md:text-3xl text-emas/25 font-bold block mb-2 md:mb-3">03</span>
+                  <p className="font-badge uppercase text-[9px] tracking-widest text-emas font-bold mb-1">Ekspedisi Cold Chain</p>
+                  <p className="text-text-main/60 text-xs leading-relaxed font-light">Armada berpendingin. Bukan ekspedisi reguler biasa.</p>
+                </div>
+                <div className="relative overflow-hidden min-h-[120px] md:min-h-0">
+                  <img
+                    src="/assets/kemasan/Stiker Paru Ijo.PNG"
+                    alt="Kemasan Vakum Paru Lado Ijo"
+                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                </div>
               </div>
             </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* 6. Sosial: Reviews Section */}
-      <section className="w-full bg-canvas border-b border-primary/20 py-24">
+      {/* 5. Panduan Hangatkan */}
+      <section id="panduan" className="w-full bg-primary-dark border-b border-emas/20 py-8 md:py-14 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
           <ScrollReveal>
-            <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary-dark mb-16 text-center">Kata Mereka.</h2>
+            <div className="font-badge uppercase text-xs tracking-widest2 text-emas font-bold mb-3 md:mb-4 flex items-center gap-4">
+              <span className="w-12 h-px bg-emas"></span> Cara Penyajian
+            </div>
+            <div className="md:flex justify-between items-end mb-6 md:mb-10 pb-5 md:pb-8 border-b border-emas/20">
+              <h2 className="font-serif text-4xl md:text-6xl font-bold text-canvas tracking-tighter leading-[1.0]">
+                Cara<br /><span className="text-emas">Hangatkan.</span>
+              </h2>
+              <p className="text-canvas/50 max-w-xs text-sm font-light leading-relaxed mt-3 md:mt-0 italic font-serif">
+                Sangat praktis. Suhu ruang (thawin)g sejenak, lalu pilih metode.
+              </p>
+            </div>
           </ScrollReveal>
-          
-          <div className="grid md:grid-cols-3 gap-8">
+
+          <div className="grid md:grid-cols-2 gap-0 border border-emas/20">
+            {/* Metode 01 */}
+            <ScrollReveal delay={0.1}>
+              <div className="p-5 md:p-12 border-b md:border-b-0 md:border-r border-emas/20 flex flex-col h-full relative group">
+                <span className="absolute top-4 right-5 md:top-6 md:right-8 font-serif text-[5rem] md:text-[6rem] leading-none text-emas/[0.06] font-bold select-none pointer-events-none">01</span>
+                <div className="mb-4 md:mb-6 flex items-start gap-4 md:gap-5">
+                  <div className="shrink-0">
+                    <img
+                      src="/assets/kemasan/Stiker Rendang Penyajian.jpeg"
+                      alt="Panduan wajan"
+                      className="w-14 h-14 md:w-16 md:h-16 object-cover border border-emas/20 group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                  <div>
+                    <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-1">Metode 01</p>
+                    <h3 className="font-serif text-xl md:text-2xl text-canvas font-bold leading-tight">Panaskan di Wajan</h3>
+                    <p className="font-badge text-emas/60 text-xs tracking-widest mt-1 uppercase">± 1 Menit</p>
+                  </div>
+                </div>
+                <ol className="space-y-2 md:space-y-3 flex-grow">
+                  {[
+                    'Rendam kemasan vakum di air hangat sejenak untuk memudahkan suhu ruang (thawing).',
+                    'Buka kantong vakum dan tuang isinya langsung ke dalam wajan.',
+                    'Panaskan dengan api kecil selama ±1 menit hingga merata. Sajikan.'
+                  ].map((step, i) => (
+                    <li key={i} className="flex gap-3 text-canvas/70 text-sm font-light leading-relaxed">
+                      <span className="font-serif text-emas font-bold shrink-0 mt-0.5">{i + 1}.</span>
+                      <span className="text-justify">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </ScrollReveal>
+
+            {/* Metode 02 */}
+            <ScrollReveal delay={0.2}>
+              <div className="p-5 md:p-12 flex flex-col h-full relative group">
+                <span className="absolute top-4 right-5 md:top-6 md:right-8 font-serif text-[5rem] md:text-[6rem] leading-none text-emas/[0.06] font-bold select-none pointer-events-none">02</span>
+                <div className="mb-4 md:mb-6 flex items-start gap-4 md:gap-5">
+                  <div className="shrink-0">
+                    <img
+                      src="/assets/kemasan/Stiker Paru Ijo Penyajian.PNG"
+                      alt="Panduan microwave"
+                      className="w-14 h-14 md:w-16 md:h-16 object-cover border border-emas/20 group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                  <div>
+                    <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-1">Metode 02</p>
+                    <h3 className="font-serif text-xl md:text-2xl text-canvas font-bold leading-tight">Microwave</h3>
+                    <p className="font-badge text-emas/60 text-xs tracking-widest mt-1 uppercase">2 – 3 Menit</p>
+                  </div>
+                </div>
+                <ol className="space-y-2 md:space-y-3 flex-grow">
+                  {[
+                    'Buka kemasan vakum dan tuang isi ke dalam wadah atau mangkuk tahan panas.',
+                    'Masukkan ke dalam microwave. Panaskan selama ±2–3 menit. Sajikan langsung.'
+                  ].map((step, i) => (
+                    <li key={i} className="flex gap-3 text-canvas/70 text-sm font-light leading-relaxed">
+                      <span className="font-serif text-emas font-bold shrink-0 mt-0.5">{i + 1}.</span>
+                      <span className="text-justify">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Reviews */}
+      <section className="w-full bg-canvas border-b border-primary/20 py-8 md:py-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <ScrollReveal>
+            <h2 className="font-serif text-3xl md:text-5xl font-bold text-primary-dark mb-6 md:mb-10 text-center">Kata Mereka.</h2>
+          </ScrollReveal>
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-6 pb-3 md:pb-4 -mx-6 px-6 md:mx-0 md:px-0 scrollbar-none">
             {[
               { text: "Rendangnya luar biasa empuk. Bumbunya hitam legam persis buatan nenek saya di kampung.", name: "Budi Santoso", loc: "Jakarta" },
               { text: "Dendeng batokoknya juara! Tetap renyah walau sudah dikirim jauh. Pengemasan sangat aman.", name: "Sari Dewi", loc: "Bandung" },
               { text: "Paru lado ijonya nagih banget. Pedasnya pas dan porsinya memuaskan. Langganan tiap buka PO.", name: "Andi Wijaya", loc: "Surabaya" }
             ].map((rev, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
-                <div className="p-8 border border-primary/10 bg-white shadow-sm flex flex-col h-full">
-                  <div className="flex gap-1 text-emas mb-6">
-                    {[...Array(5)].map((_, j) => <Star key={j} size={16} fill="currentColor" />)}
-                  </div>
-                  <p className="text-text-main/80 italic font-serif text-lg leading-relaxed mb-8 flex-grow">"{rev.text}"</p>
-                  <div className="border-t border-primary/10 pt-4">
-                    <p className="font-bold text-primary-dark font-sans">{rev.name}</p>
-                    <p className="text-xs font-badge tracking-widest text-text-muted uppercase">{rev.loc}</p>
-                  </div>
+              <div key={i} className="snap-center shrink-0 w-[85vw] md:w-0 md:flex-1 p-5 md:p-8 border border-primary/10 bg-white shadow-sm flex flex-col">
+                <div className="flex gap-1 text-emas mb-3 md:mb-5">
+                  {[...Array(5)].map((_, j) => <Star key={j} size={13} fill="currentColor" />)}
                 </div>
-              </ScrollReveal>
+                <p className="text-text-main/80 italic font-serif text-base md:text-lg leading-relaxed mb-4 md:mb-6 flex-grow text-justify">"{rev.text}"</p>
+                <div className="border-t border-primary/10 pt-3 md:pt-4">
+                  <p className="font-bold text-primary-dark font-sans text-sm">{rev.name}</p>
+                  <p className="text-xs font-badge tracking-widest text-text-muted uppercase">{rev.loc}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 7. Informasi: FAQ Accordion */}
-      <section id="faq" className="w-full bg-canvas border-b border-primary/20 py-24">
+      {/* 7. FAQ */}
+      <section id="faq" className="w-full bg-canvas border-b border-primary/20 py-8 md:py-14">
         <div className="max-w-4xl mx-auto px-6">
           <ScrollReveal>
-            <div className="font-badge uppercase text-xs tracking-widest2 text-emas font-bold mb-6 text-center">
-              Pertanyaan Umum
-            </div>
-            <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary-dark mb-16 text-center">Informasi Penting.</h2>
+            <div className="font-badge uppercase text-xs tracking-widest2 text-emas font-bold mb-3 md:mb-4 text-center">Pertanyaan Umum</div>
+            <h2 className="font-serif text-3xl md:text-5xl font-bold text-primary-dark mb-8 md:mb-12 text-center">Informasi Penting.</h2>
           </ScrollReveal>
-          
           <ScrollReveal delay={0.2}>
             <FAQ data={faqs} />
           </ScrollReveal>
         </div>
       </section>
 
-      {/* 8. Footer: Final CTA & Site Footer */}
-      <section className="w-full bg-primary-dark text-canvas py-32 border-b border-emas/30 text-center">
+      {/* 8. Footer CTA */}
+      <section className="w-full bg-primary-dark text-canvas py-10 md:py-16 border-b border-emas/30 text-center">
         <div className="max-w-4xl mx-auto px-6">
           <ScrollReveal>
-            <h2 className="font-serif text-5xl md:text-7xl font-bold mb-8 leading-tight tracking-tighter">Jangan Sampai<br/>Kehabisan.</h2>
-            <p className="text-lg md:text-xl text-canvas/70 font-light mb-12 max-w-2xl mx-auto">
+            <h2 className="font-serif text-4xl md:text-7xl font-bold mb-4 md:mb-6 leading-tight tracking-tighter">Jangan Sampai<br/>Kehabisan.</h2>
+            <p className="text-base md:text-xl text-canvas/70 font-light mb-6 md:mb-10 max-w-2xl mx-auto text-justify">
               Slot PO batch ini semakin menipis. Amankan porsi Anda sekarang sebelum dapur kami tutup buku.
             </p>
-            <a 
+            <a
               href={waUrl}
-              target="_blank" 
+              target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-4 bg-emas text-primary-dark px-10 py-5 font-badge font-bold text-sm uppercase tracking-widest2 hover:bg-canvas transition-colors shadow-2xl"
+              className="inline-flex items-center gap-3 md:gap-4 bg-emas text-primary-dark px-6 py-4 md:px-10 md:py-5 font-badge font-bold text-sm uppercase tracking-widest2 hover:bg-canvas transition-colors shadow-2xl"
             >
               <span>Pesan Sekarang via WhatsApp</span>
-              <MessageCircle size={20} />
+              <MessageCircle size={18} />
             </a>
           </ScrollReveal>
         </div>
       </section>
 
-      <footer className="w-full bg-canvas py-20 text-center overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col items-center">
-          <img src="/assets/Logo Makan Lai.jpg" alt="MakanLai Rafla" className="h-20 md:h-28 mb-10 mix-blend-multiply hover:scale-105 transition-transform duration-700" />
-          <p className="text-text-muted text-xs font-badge tracking-widest2 uppercase mb-4">Raso Minang, Sampai ka Rumah</p>
-          <p className="text-xs text-text-muted/40 uppercase tracking-widest font-sans">
-            &copy; {new Date().getFullYear()} MakanLai Rafla. Tradisi Minangkabau.
-          </p>
+      {/* 9. Footer detail */}
+      <footer className="w-full bg-primary-dark border-t border-emas/10 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 py-10 md:py-14">
+          <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-8 md:gap-12 mb-10 md:mb-12">
+
+            {/* Kolom 1 — Brand */}
+            <div>
+              <img
+                src="/assets/Logo Makan Lai.jpg"
+                alt="MakanLai Rafla"
+                className="h-12 md:h-14 w-auto mb-4 mix-blend-multiply brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
+              />
+              <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-1">MakanLai</p>
+              <p className="font-badge uppercase text-[9px] tracking-widest text-canvas/40 mb-4">Rafla · Minang Authentic</p>
+              <p className="text-canvas/55 text-sm font-light leading-relaxed mb-5 text-justify max-w-xs">
+                Pelopor masakan Padang fresh-batch pre-order. Melestarikan resep kuno Minangkabau dalam kemasan frozen praktis siap saji untuk keluarga Indonesia.
+              </p>
+              <div className="space-y-2">
+                <a
+                  href={`https://wa.me/${WA_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-canvas/60 hover:text-emas transition-colors group"
+                >
+                  <span className="w-4 h-px bg-emas/40 group-hover:bg-emas transition-colors shrink-0"></span>
+                  <span className="font-badge text-[10px] tracking-widest uppercase">WhatsApp: 0857-4994-9982</span>
+                </a>
+                <a
+                  href="https://instagram.com/makanlai.rafla"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-canvas/60 hover:text-emas transition-colors group"
+                >
+                  <span className="w-4 h-px bg-emas/40 group-hover:bg-emas transition-colors shrink-0"></span>
+                  <span className="font-badge text-[10px] tracking-widest uppercase">Instagram: @makanlai.rafla</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Kolom 2 — Menu */}
+            <div>
+              <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-4">Menu Andalan</p>
+              <ul className="space-y-2 mb-6">
+                {menus.map((m) => (
+                  <li key={m.id}>
+                    <a
+                      href="#katalog"
+                      className="text-canvas/55 hover:text-canvas text-xs font-light leading-relaxed transition-colors flex items-center gap-2 group"
+                    >
+                      <span className="w-2 h-px bg-emas/30 group-hover:bg-emas/70 transition-colors shrink-0"></span>
+                      {m.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas/60 font-bold mb-3">Ricebox Siap Santap</p>
+              <ul className="space-y-2">
+                {riceboxes.map((r) => (
+                  <li key={r.id}>
+                    <a
+                      href="#katalog"
+                      className="text-canvas/55 hover:text-canvas text-xs font-light leading-relaxed transition-colors flex items-center gap-2 group"
+                    >
+                      <span className="w-2 h-px bg-emas/30 group-hover:bg-emas/70 transition-colors shrink-0"></span>
+                      {r.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Kolom 3 — Navigasi */}
+            <div>
+              <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-4">Navigasi</p>
+              <ul className="space-y-2">
+                {[
+                  { label: 'Jadwal & Kuota PO', href: '#katalog' },
+                  { label: 'Filosofi & Resep Minang', href: '#katalog' },
+                  { label: 'Kemasan & Saran Saji', href: '#panduan' },
+                  { label: 'Garansi Cold Chain', href: '#logistik' },
+                  { label: 'FAQ', href: '#faq' },
+                ].map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="text-canvas/55 hover:text-canvas text-xs font-light leading-relaxed transition-colors flex items-center gap-2 group"
+                    >
+                      <span className="w-2 h-px bg-emas/30 group-hover:bg-emas/70 transition-colors shrink-0"></span>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom bar */}
+          <div className="border-t border-emas/10 pt-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+            <p className="text-canvas/30 text-xs font-badge tracking-widest uppercase">
+              &copy; {new Date().getFullYear()} MakanLai Rafla. All rights reserved.
+            </p>
+            <p className="text-canvas/20 text-[10px] font-badge tracking-widest uppercase">
+              Autentik Minangkabau · F&amp;B Pre-Order · Frozen Food
+            </p>
+          </div>
         </div>
       </footer>
 
-      {/* 9. Overlay: Floating Whatsapp (Desktop) & Elevated Scarcity Dock (Mobile) */}
-      
       {/* Mobile Dock */}
       <ElevatedScarcityDock totalStock={totalStock} />
-      
+
       {/* Desktop Floating WA */}
-      <a 
+      <a
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
