@@ -42,7 +42,7 @@ function App() {
       >
         <div className="w-full bg-primary-dark text-canvas border-b border-emas py-2 text-center">
           <span className="font-badge uppercase text-[10px] tracking-widest2 font-bold animate-pulse">
-            ✦ Pengiriman Cold Chain ke Seluruh Indonesia ✦
+            ✦ Pengiriman ke Seluruh Indonesia ✦
           </span>
         </div>
         <header className="bg-canvas border-b border-primary/20">
@@ -221,14 +221,6 @@ function App() {
                     <p className="text-canvas/60 text-sm font-light leading-relaxed mb-4 md:mb-6 border-l border-emas/30 pl-4 text-justify">
                       Dapatkan <span className="text-canvas">1× Dendeng Batokok</span>, <span className="text-canvas">1× Rendang Mintuo</span>, dan <span className="text-canvas">1× Paru Lado Ijo</span> dalam satu paket hemat dilengkapi potongan harga khusus dan subsidi ongkir pengiriman dingin.
                     </p>
-                    <div className="flex gap-4 md:gap-6 mb-5 md:mb-8">
-                      {['Potongan Harga', 'Subsidi Ongkir', 'Vakum Kedap'].map((f) => (
-                        <div key={f} className="flex flex-col items-center gap-1 md:gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emas"></span>
-                          <p className="font-badge uppercase text-[9px] tracking-widest text-emas/60 text-center">{f}</p>
-                        </div>
-                      ))}
-                    </div>
                   </div>
                   <a
                     href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo Makan Lai Rafla! Saya ingin memesan Paket Salero Minang (Trio Lengkap). Mohon info harga paket & ketersediaannya.')}`}
@@ -304,7 +296,7 @@ function App() {
                 Cara<br /><span className="text-emas">Hangatkan.</span>
               </h2>
               <p className="text-canvas/50 max-w-xs text-sm font-light leading-relaxed mt-3 md:mt-0 italic font-serif">
-                Sangat praktis. Suhu ruang (thawin)g sejenak, lalu pilih metode.
+                Sangat praktis. Suhu ruang (thawing) sejenak, lalu pilih metode.
               </p>
             </div>
           </ScrollReveal>
@@ -485,7 +477,7 @@ function App() {
               <div className="flex items-center gap-4 mb-4">
                 <img
                   src="/assets/Logo Makan Lai.jpg"
-                  alt="Makan Lai Rafla"
+                  alt="Makan Lai by Rafla"
                   className="h-10 md:h-12 w-auto shrink-0 opacity-90 hover:opacity-100 transition-opacity"
                 />
                 <div>
@@ -494,7 +486,7 @@ function App() {
                 </div>
               </div>
               <p className="text-canvas/55 text-sm font-light leading-relaxed mb-5 text-justify max-w-xs">
-                Pelopor masakan Padang fresh-batch pre-order. Melestarikan resep kuno Minangkabau dalam kemasan frozen praktis siap saji untuk keluarga Indonesia.
+                Pelopor masakan Padang fresh-batch pre-order. Melestarikan resep kuno Minangkabau dalam kemasan frozen praktis siap saji untuk semua.
               </p>
               <div className="space-y-2">
                 <a
@@ -555,10 +547,9 @@ function App() {
               <p className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-4">Navigasi</p>
               <ul className="space-y-2">
                 {[
-                  { label: 'Jadwal & Kuota PO', href: '#katalog' },
-                  { label: 'Filosofi & Resep Minang', href: '#katalog' },
-                  { label: 'Kemasan & Saran Saji', href: '#panduan' },
-                  { label: 'Garansi Cold Chain', href: '#logistik' },
+                  { label: 'Menu', href: '#katalog' },
+                  { label: 'Saran Saji', href: '#panduan' },
+                  { label: 'Garansi Pengiriman', href: '#logistik' },
                   { label: 'FAQ', href: '#faq' },
                 ].map((link) => (
                   <li key={link.label}>
@@ -584,11 +575,11 @@ function App() {
                 className="h-6 w-auto mix-blend-luminosity opacity-60 hover:opacity-90 transition-opacity"
               />
               <p className="text-canvas/30 text-xs font-badge tracking-widest uppercase">
-                &copy; {new Date().getFullYear()} MakanLai Rafla. All rights reserved.
+                &copy; {new Date().getFullYear()} Makan Lai by Rafla. All rights reserved.
               </p>
             </div>
             <p className="text-canvas/20 text-[10px] font-badge tracking-widest uppercase">
-              Autentik Minangkabau · F&amp;B Pre-Order · Frozen Food
+              Bring you authentic taste of Padang cuisine
             </p>
           </div>
         </div>

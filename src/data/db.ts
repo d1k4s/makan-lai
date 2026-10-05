@@ -4,32 +4,32 @@ export const menus: Menu[] = [
   {
     id: 'rendang-black',
     name: 'Rendang',
-    description: 'Rendang sapi pilihan dengan bumbu hitam pekat khas Minang, dimasak perlahan hingga meresap sempurna.',
+    description: 'Cubo rendang daging sapi jo resep khas keluarga kami! Dimasak sampai hitam kering, bumbu meresap kedalam daging. Pesan kini dan rasakan kelezatannyo!',
     variants: [
-      { weight: '250g', price: 95000 },
-      { weight: '500g', price: 180000 }
+      { weight: '250g', price: 90000 },
+      { weight: '500g', price: 175000 }
     ],
     stockLeft: 12,
     imageUrl: '/assets/menu/Rendang.JPG'
   },
   {
     id: 'dendeng-merah',
-    name: 'Dendeng Merah',
-    description: 'Dendeng sapi renyah disiram sambal merah merona yang menggugah selera.',
+    name: 'Dendeng Batokok Lado Sirah',
+    description: 'Dendeng Batokok khas Minang, daging sapi yang dipukul hingga empuk, disajikan dengan sambal merah (sirah) pedas.',
     variants: [
-      { weight: '250g', price: 90000 },
-      { weight: '500g', price: 175000 }
+      { weight: '250g', price: 80000 },
+      { weight: '500g', price: 150000 }
     ],
     stockLeft: 8,
     imageUrl: '/assets/menu/Dendeng Merah.JPG'
   },
   {
     id: 'dendeng-ijau',
-    name: 'Dendeng Lado Ijau',
-    description: 'Dendeng sapi gurih berpadu dengan pedas segarnya sambal lado mudo (cabe hijau).',
+    name: 'Dendeng Batokok Lado Ijo',
+    description: 'Dendeng Batokok khas Minang, daging sapi yang dipukul hingga empuk, disajikan dengan sambal hijau (ijo) segar.',
     variants: [
-      { weight: '250g', price: 90000 },
-      { weight: '500g', price: 175000 }
+      { weight: '250g', price: 80000 },
+      { weight: '500g', price: 150000 }
     ],
     stockLeft: 0, 
     imageUrl: '/assets/menu/Dendeng Ijau.JPG'
@@ -37,10 +37,10 @@ export const menus: Menu[] = [
   {
     id: 'paru-lado-ijo',
     name: 'Paru Lado Ijo',
-    description: 'Paru sapi renyah dengan baluran sambal cabe hijau khas Kapau.',
+    description: 'Nikmati sensasi pedas gurih Paru Lado ijo khas Minang! Dimasak dengan rempah pilihan dan cabai hijau segar, setiap gigitan memebawa Anda ke ranah Minang.',
     variants: [
-      { weight: '250g', price: 85000 },
-      { weight: '500g', price: 165000 }
+      { weight: '250g', price: 60000 },
+      { weight: '500g', price: 130000 }
     ],
     stockLeft: 5,
     imageUrl: '/assets/menu/Paru Lado Ijo.JPG'
@@ -51,9 +51,9 @@ export const riceboxes: Menu[] = [
   {
     id: 'rb-rendang',
     name: 'Ricebox Rendang',
-    description: 'Nasi hangat, potongan rendang hitam, siraman bumbu, dan sayur singkong rebus dalam kemasan praktis.',
+    description: 'Nasi hangat + Rendang + Sayur singkong',
     variants: [
-      { weight: '1 Porsi', price: 45000 }
+      { weight: '1 Porsi', price: 25000 }
     ],
     stockLeft: 20,
     imageUrl: '/assets/katalog/Rendang Ricebox.PNG'
@@ -61,9 +61,9 @@ export const riceboxes: Menu[] = [
   {
     id: 'rb-batokok',
     name: 'Ricebox Batokok',
-    description: 'Nasi hangat dengan dendeng batokok renyah dan sambal lado spesial.',
+    description: 'Nasi hangat + Dendeng Batokok + Sayur singkong',
     variants: [
-      { weight: '1 Porsi', price: 40000 }
+      { weight: '1 Porsi', price: 25000 }
     ],
     stockLeft: 15,
     imageUrl: '/assets/katalog/Batokok Ricebox.PNG'
