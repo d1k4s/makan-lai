@@ -81,7 +81,7 @@ export const faqs = [
   },
   {
     question: "Bagaimana cara menyajikannya?",
-    answer: "Sangat mudah. Biarkan mencair di suhu ruang (thawing) atau rendam air hangat kemasannya. Setelah itu, cukup oseng di teflon 3-5 menit atau microwave selama 2 menit."
+    answer: "Sangat mudah. Biarkan mencair di suhu ruang (thawing) atau rendam air hangat kemasannya. Setelah itu, cukup oseng di teflon ±1 menit atau microwave selama 2-3 menit."
   },
   {
     question: "Daerah mana saja yang bisa dikirim?",

@@ -239,48 +239,66 @@ function App() {
       </section>
 
       {/* 4. Logistik */}
-      <section id="logistik" className="w-full bg-canvas border-b border-primary/20 py-8 md:py-16">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-6 md:gap-12 items-center">
-          <div className="md:col-span-5">
-            <ScrollReveal>
-              <span className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold mb-3 md:mb-4 block">Infrastruktur Dingin</span>
-              <h2 className="font-serif text-3xl md:text-5xl font-bold text-primary-dark mb-4 md:mb-6 leading-tight tracking-tight">
-                Menolak Basi<br />di Jalan.
+      <section id="logistik" className="w-full bg-canvas border-b border-primary/20 py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <ScrollReveal>
+            <div className="flex flex-col items-center text-center mb-16 md:mb-20">
+              <div className="flex items-center gap-4 mb-4 md:mb-6">
+                <span className="w-8 md:w-16 h-px bg-emas"></span>
+                <span className="font-badge uppercase text-[10px] tracking-widest2 text-emas font-bold">Infrastruktur Dingin</span>
+                <span className="w-8 md:w-16 h-px bg-emas"></span>
+              </div>
+              <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary-dark mb-4 md:mb-6 leading-tight tracking-tight">
+                Menolak Basi di Jalan.
               </h2>
-              <p className="text-text-main/75 text-base leading-relaxed font-light text-justify">
+              <p className="text-text-main/75 text-base md:text-lg leading-relaxed font-light max-w-2xl mx-auto">
                 Setiap kemasan divakum kedap udara, dikirim via ekspedisi cold chain terpercaya yang menjaga suhu tetap dingin hingga tiba di pintu Anda.
               </p>
-            </ScrollReveal>
-          </div>
+            </div>
+          </ScrollReveal>
 
-          <div className="md:col-span-7">
-            <ScrollReveal delay={0.15}>
-              <div className="grid grid-cols-2 gap-0 border border-primary/10">
-                <div className="p-4 md:p-6 border-b border-r border-primary/10">
-                  <span className="font-serif text-2xl md:text-3xl text-emas/25 font-bold block mb-2 md:mb-3">01</span>
-                  <p className="font-badge uppercase text-[9px] tracking-widest text-emas font-bold mb-1">Vakum Kedap Udara</p>
-                  <p className="text-text-main/60 text-xs leading-relaxed font-light">Blok oksidasi. Cita rasa dan tekstur terkunci sempurna.</p>
+          <ScrollReveal delay={0.15}>
+            <div className="relative">
+              {/* Desktop Timeline Line */}
+              <div className="hidden md:block absolute top-0 left-0 right-0 h-px bg-primary/20"></div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-0">
+                
+                {/* 01 */}
+                <div className="relative p-6 md:p-8 md:border-r border-b md:border-b-0 border-primary/10 group">
+                  <span className="absolute top-4 right-4 md:top-6 md:right-6 font-serif text-6xl md:text-7xl leading-none text-emas/[0.08] font-bold select-none pointer-events-none group-hover:scale-110 transition-transform duration-500">01</span>
+                  <div className="hidden md:block w-3 h-3 rounded-full bg-emas absolute -top-1.5 left-8 shadow-[0_0_10px_rgba(217,155,38,0.5)]"></div>
+                  <h3 className="font-serif text-xl md:text-2xl text-primary-dark font-bold mb-3 md:mt-6 relative z-10">Vakum Kedap Udara</h3>
+                  <p className="text-text-main/70 text-sm leading-relaxed font-light relative z-10 text-justify">Blok oksidasi total. Cita rasa asli dan tekstur daging terkunci sempurna tanpa pengawet.</p>
                 </div>
-                <div className="p-4 md:p-6 border-b border-primary/10">
-                  <span className="font-serif text-2xl md:text-3xl text-emas/25 font-bold block mb-2 md:mb-3">02</span>
-                  <p className="font-badge uppercase text-[9px] tracking-widest text-emas font-bold mb-1">Ice Gel Pack Beku</p>
-                  <p className="text-text-main/60 text-xs leading-relaxed font-light">Suhu terjaga selama transit tanpa perlu dry ice.</p>
+
+                {/* 02 */}
+                <div className="relative p-6 md:p-8 md:border-r border-b md:border-b-0 border-primary/10 group">
+                  <span className="absolute top-4 right-4 md:top-6 md:right-6 font-serif text-6xl md:text-7xl leading-none text-emas/[0.08] font-bold select-none pointer-events-none group-hover:scale-110 transition-transform duration-500">02</span>
+                  <div className="hidden md:block w-3 h-3 rounded-full bg-emas absolute -top-1.5 left-8 shadow-[0_0_10px_rgba(217,155,38,0.5)]"></div>
+                  <h3 className="font-serif text-xl md:text-2xl text-primary-dark font-bold mb-3 md:mt-6 relative z-10">Ice Gel Pack Beku</h3>
+                  <p className="text-text-main/70 text-sm leading-relaxed font-light relative z-10 text-justify">Suhu dingin terjaga optimal selama masa transit tanpa risiko basah merusak kemasan.</p>
                 </div>
-                <div className="p-4 md:p-6 border-r border-primary/10">
-                  <span className="font-serif text-2xl md:text-3xl text-emas/25 font-bold block mb-2 md:mb-3">03</span>
-                  <p className="font-badge uppercase text-[9px] tracking-widest text-emas font-bold mb-1">Ekspedisi Cold Chain</p>
-                  <p className="text-text-main/60 text-xs leading-relaxed font-light">Armada berpendingin. Bukan ekspedisi reguler biasa.</p>
+
+                {/* 03 */}
+                <div className="relative p-6 md:p-8 md:border-r border-b md:border-b-0 border-primary/10 group">
+                  <span className="absolute top-4 right-4 md:top-6 md:right-6 font-serif text-6xl md:text-7xl leading-none text-emas/[0.08] font-bold select-none pointer-events-none group-hover:scale-110 transition-transform duration-500">03</span>
+                  <div className="hidden md:block w-3 h-3 rounded-full bg-emas absolute -top-1.5 left-8 shadow-[0_0_10px_rgba(217,155,38,0.5)]"></div>
+                  <h3 className="font-serif text-xl md:text-2xl text-primary-dark font-bold mb-3 md:mt-6 relative z-10">Armada Cold Chain</h3>
+                  <p className="text-text-main/70 text-sm leading-relaxed font-light relative z-10 text-justify">Ekspedisi khusus berpendingin (chiller/freezer). Bukan ekspedisi kargo reguler biasa.</p>
                 </div>
-                <div className="relative overflow-hidden min-h-[120px] md:min-h-0">
-                  <img
-                    src="/assets/kemasan/Stiker Paru Ijo.PNG"
-                    alt="Kemasan Vakum Paru Lado Ijo"
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
+
+                {/* 04 */}
+                <div className="relative p-6 md:p-8 group">
+                  <span className="absolute top-4 right-4 md:top-6 md:right-6 font-serif text-6xl md:text-7xl leading-none text-emas/[0.08] font-bold select-none pointer-events-none group-hover:scale-110 transition-transform duration-500">04</span>
+                  <div className="hidden md:block w-3 h-3 rounded-full bg-emas absolute -top-1.5 left-8 shadow-[0_0_10px_rgba(217,155,38,0.5)]"></div>
+                  <h3 className="font-serif text-xl md:text-2xl text-primary-dark font-bold mb-3 md:mt-6 relative z-10">Garansi Kesegaran</h3>
+                  <p className="text-text-main/70 text-sm leading-relaxed font-light relative z-10 text-justify">Komitmen kualitas. Kami menjamin keaslian rasa dan kesegaran tiba utuh di meja makan.</p>
                 </div>
+
               </div>
-            </ScrollReveal>
-          </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
