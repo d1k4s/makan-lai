@@ -89,4 +89,4 @@ export const faqs = [
   }
 ];
 
-export const WA_NUMBER = '6281234567890';
+export const WA_NUMBER = import.meta.env.VITE_WA_NUMBER || '6281234567890';

@@ -2,3 +2,6 @@
 node_modules
 dist
 .env*
+!.env.example
+promo-video/renders/
+promo-video/*.mp4

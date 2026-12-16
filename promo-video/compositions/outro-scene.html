@@ -1,0 +1,11 @@
+<div id="scene-outro-wrap" data-composition-id="scene-outro" data-width="1920" data-height="1080" class="clip">
+  <div class="outro-url">makanlai.com</div>
+  <div class="outro-sub">Rasakan kelezatan resep pusaka keluarga</div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline();
+  tl.fromTo(".outro-url", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "back.out(1.5)" }, 0.5);
+  tl.fromTo(".outro-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 0.8);
+  window.__timelines["scene-outro"] = tl;
+</script>
